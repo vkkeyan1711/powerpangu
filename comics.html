@@ -154,14 +154,6 @@ footer{margin-top:34px;border-top:1px solid var(--line);padding:20px 0 40px;back
 footer .disc{font-size:.8rem;color:var(--muted);max-width:760px}
 footer .disc b{color:var(--ink)}
 
-/* visitor counter */
-.visit{margin-top:16px;display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;background:rgba(245,184,46,.12);border:1px solid rgba(245,184,46,.5);border-radius:12px;padding:8px 14px}
-.visit .dot{width:10px;height:10px;border-radius:50%;background:#2be08a;box-shadow:0 0 0 0 rgba(43,224,138,.7);animation:vpulse 1.6s infinite}
-.visit .vnum{font-family:'Bangers',Impact,sans-serif;font-size:1.9rem;letter-spacing:.05em;color:var(--gold);line-height:1;min-width:3ch}
-.visit .vmsg{font-size:.92rem;font-weight:700}
-@keyframes vpulse{0%{box-shadow:0 0 0 0 rgba(43,224,138,.7)}70%{box-shadow:0 0 0 10px rgba(43,224,138,0)}100%{box-shadow:0 0 0 0 rgba(43,224,138,0)}}
-@media(prefers-reduced-motion:reduce){.visit .dot{animation:none}}
-
 /* stats, progress, badges */
 .stats{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;display:grid;gap:8px}
 .stats .row2{display:flex;gap:8px 18px;flex-wrap:wrap;align-items:center;font-weight:700;font-size:.92rem}
@@ -1264,15 +1256,12 @@ function viewHome(){
   }).join('');
   return `<div class="hero">
   <section class="brand">
- 
     <h1>OOPS! THE MARKET STRIKES AGAIN!</h1>
     <div class="tagline">Laugh & Learn Series</div>
-    <div class="visit" id="visit" aria-live="polite"><span class="dot" aria-hidden="true"></span><span class="vnum" id="vnum">700+</span><span class="vmsg" id="vmsg">learners have already visited. Join them!</span></div>
-      </section>
+  </section>
   <aside class="ref" aria-label="Open a Demat account">
 <h2 style="text-align:center"><strong>Signup Now!</strong></h2>
 <a class="btn" href="https://zerodha.com/open-account?c=ZMPMQU" target="_blank" rel="noopener sponsored"> DEMAT ACCOUNT →</a>
-    
   </aside>
 </div>
     ${statsBlock()}
@@ -1336,74 +1325,37 @@ function viewEpisode(id){
   </article>`;
 }
 
-
 /* =====================================================================
-   VISITOR COUNTER  (starts at VISIT_BASE, then keeps counting)
-   Shared count via counterapi.dev; falls back to a per-browser count if offline.
+   SHARED COUNTERS (episodes read + Most Read badge)
+   Uses your own Google Apps Script web app (see Code.gs).
+   Paste your /exec URL below. If it is left as is, or the script is
+   unreachable, these two small features simply stay hidden.
    ===================================================================== */
-const VISIT_BASE = 700;
-const VISIT_API  = 'https://api.counterapi.dev/v1/powerpangu-comics/site-visits';
-let visitState = null; // {total, isNew, shared}
+const COUNTER_URL = 'https://script.google.com/macros/s/PASTE_YOUR_ID_HERE/exec';
 
-async function fetchVisits(){
-  const counted = (()=>{ try{ return sessionStorage.getItem('mw_counted')==='1'; }catch(e){ return false; } })();
-  const ctrl = new AbortController(); const t = setTimeout(()=>ctrl.abort(),4000);
+async function counter(params){
+  if(!COUNTER_URL || COUNTER_URL.includes('PASTE_YOUR_ID_HERE')) return null;
+  const c = new AbortController(), t = setTimeout(()=>c.abort(), 8000);
   try{
-    const r = await fetch(VISIT_API + (counted ? '' : '/up'), {signal:ctrl.signal});
+    const r = await fetch(COUNTER_URL + '?' + new URLSearchParams(params), {signal:c.signal});
     const d = await r.json();
-    if(typeof d.count !== 'number') throw new Error('bad');
-    if(!counted){ try{ sessionStorage.setItem('mw_counted','1'); }catch(e){} }
-    return {total: VISIT_BASE + d.count, isNew: !counted, shared: true};
-  }catch(e){
-    let n = 0;
-    try{
-      n = parseInt(localStorage.getItem('mw_local_visits')||'0',10) || 0;
-      if(sessionStorage.getItem('mw_counted')!=='1'){ n++; localStorage.setItem('mw_local_visits',String(n)); sessionStorage.setItem('mw_counted','1'); }
-    }catch(_){}
-    return {total: VISIT_BASE + n, isNew: false, shared: false};
-  }finally{ clearTimeout(t); }
-}
-
-function paintVisits(animate){
-  const num = document.getElementById('vnum'), msg = document.getElementById('vmsg');
-  if(!num || !visitState) return;
-  const total = visitState.total, fmt = n => n.toLocaleString('en-IN');
-  msg.textContent = visitState.isNew && visitState.shared
-    ? `🔥 learners have already visited. You are visitor #${fmt(total)}!`
-    : '🔥 learners have already visited. Join them!';
-  if(!animate || matchMedia('(prefers-reduced-motion: reduce)').matches){ num.textContent = fmt(total); return; }
-  const start = performance.now(), dur = 1400, from = Math.max(0,total-150);
-  (function tick(now){
-    const p = Math.min(1,(now-start)/dur), e = 1-Math.pow(1-p,3);
-    num.textContent = fmt(Math.round(from+(total-from)*e));
-    if(p<1) requestAnimationFrame(tick);
-  })(start);
-}
-let visitPromise = null;
-function showVisits(){
-  if(!document.getElementById('vnum')) return;
-  if(visitState){ paintVisits(false); return; }
-  (visitPromise = visitPromise || fetchVisits()).then(v=>{ visitState = v; paintVisits(true); });
+    return d.error ? null : d;
+  }catch(e){ return null; }
+  finally{ clearTimeout(t); }
 }
 
 /* =====================================================================
    WOW FEATURES: episodes-read counter, Most Read badge, progress + streak,
    quiz after each episode, share buttons
    ===================================================================== */
-const CAPI = 'https://api.counterapi.dev/v1/powerpangu-comics';
 const READ_MIN_SHOW = 25;   // show "episodes read" only once it reaches this number
 const BADGE_MIN = 3;        // an episode needs at least this many reads to earn "Most Read"
 const strip = h => String(h).replace(/<[^>]*>/g,'').replace(/&amp;/g,'&');
 const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 
 async function capi(key, up){
-  const c = new AbortController(), t = setTimeout(()=>c.abort(),4000);
-  try{
-    const r = await fetch(CAPI+'/'+key+(up?'/up':''),{signal:c.signal});
-    if(!r.ok) return null;
-    const d = await r.json();
-    return typeof d.count === 'number' ? d.count : null;
-  }catch(e){ return null; } finally{ clearTimeout(t); }
+  const d = await counter({key, action: up ? 'hit' : 'get'});
+  return d ? d.count : null;
 }
 
 /* --- reading streak (consecutive days with at least one episode read) --- */
@@ -1446,11 +1398,13 @@ function showReadStat(){
   capi('episodes-read',false).then(n=>{ readTotal = n; paint(n); });
 }
 
-/* --- Most Read badge (per section) --- */
+/* --- Most Read badge (per section), one request for the whole section --- */
 function showBadges(key){
   const eps = epsOf(key); if(eps.length<2) return;
-  Promise.all(eps.map(e=>capi('ep-'+e.id,false).then(n=>[e.id,n||0]))).then(res=>{
-    const top = res.sort((a,b)=>b[1]-a[1])[0];
+  counter({action:'many', keys: eps.map(e=>'ep-'+e.id).join(',')}).then(d=>{
+    if(!d || !d.counts) return;
+    const res = eps.map(e=>[e.id, d.counts['ep-'+e.id]||0]).sort((a,b)=>b[1]-a[1]);
+    const top = res[0];
     if(!top || top[1]<BADGE_MIN) return;
     const row = document.querySelector('.eprow[data-id="'+top[0]+'"] b');
     if(row && !row.querySelector('.badge-hot')) row.insertAdjacentHTML('beforeend','<span class="badge-hot">🔥 MOST READ</span>');
@@ -1515,7 +1469,7 @@ function route(){
   app.innerHTML = html;
   document.title = title;
   window.scrollTo(0,0);
-  showVisits(); showReadStat();
+  showReadStat();
   if(t==='c') showBadges(id);
 }
 document.addEventListener('click',ev=>{
@@ -1526,3 +1480,4 @@ window.addEventListener('hashchange',route);
 route();
 </script>
 </body>
+</html>
