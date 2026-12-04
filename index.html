@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PowerPangu | Learn Trading, Free Scanners & Zerodha Account Opening</title>
-<meta name="description" content="Free trading courses, 50+ scanners and lifetime WhatsApp support from PowerPangu, a Zerodha Authorized Person. Open your Zerodha account with PowerPangu.">
+<title>PowerPangu | Learn Trading, Prime Members Scanners & Zerodha Account Opening</title>
+<meta name="description" content="Free trading courses, a Prime Members scanner portal and lifetime WhatsApp support from PowerPangu, a Zerodha Authorized Person. Open your Zerodha account with PowerPangu.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -28,6 +28,23 @@ h2{font-size:clamp(1.6rem,3.5vw,2.2rem);margin-bottom:10px}
 .btn-s{background:transparent;border-color:var(--camel-d);color:var(--brown)}
 .btn-s:hover{background:var(--camel);color:#fff}
 .btn-w{background:#1F8F4B;color:#fff}
+.lockwrap{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start}
+.pill{display:inline-block;background:var(--brown);color:#F3E8D5;border-radius:999px;padding:5px 14px;font-size:.78rem;font-weight:600;letter-spacing:.04em;margin-bottom:14px}
+.reqs{list-style:none;padding:0;display:grid;gap:14px;margin:18px 0 22px}
+.reqs li{display:flex;gap:14px;align-items:flex-start;font-size:.95rem}
+.reqs .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--camel-d);color:#fff;display:grid;place-items:center;font:700 .9rem Poppins}
+.lgcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:0 10px 28px rgba(62,42,26,.1)}
+.lgcard h3{font-size:1.2rem;margin-bottom:4px}
+.lgcard label{display:block;font-weight:600;font-size:.85rem;margin:16px 0 6px;color:var(--brown)}
+.lgcard input{width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);font:inherit;background:#fff}
+.pw{position:relative}.pw input{padding-right:64px}
+.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;font:600 .78rem Inter;color:var(--camel-d);cursor:pointer;padding:8px}
+.lgcard .btn{width:100%;justify-content:center;margin-top:20px}
+.err{color:var(--red);font-size:.85rem;margin-top:12px;min-height:1.2em;font-weight:500}
+.memhead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.memhead .who{font-size:.88rem;color:var(--muted)}
+.hidden{display:none!important}
+.links a{white-space:nowrap}.links{gap:20px}
 .btn-sm{padding:9px 16px;font-size:.82rem}
 nav{position:sticky;top:0;z-index:50;background:rgba(250,245,236,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
@@ -90,7 +107,7 @@ footer .brand{color:#fff;margin-bottom:8px;display:block}
 .reg p{margin:0}
 .sticky{display:none}
 @media(max-width:860px){
-.hero-grid{grid-template-columns:1fr}.chart{order:-1;max-width:420px}
+.hero-grid{grid-template-columns:1fr}.lockwrap{grid-template-columns:1fr}.chart{order:-1;max-width:420px}
 .burger{display:block}
 .links{position:absolute;top:68px;left:0;right:0;background:var(--cream);flex-direction:column;align-items:stretch;padding:18px 20px;gap:14px;border-bottom:1px solid var(--line);display:none}
 .links.open{display:flex}
@@ -109,7 +126,7 @@ section{padding:54px 0}
   <a href="#home" class="brand">Power<b>Pangu</b></a>
   <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">&#9776;</button>
   <div class="links" id="links">
-   <a href="#home">Home</a><a href="#courses">Courses</a><a href="#scanners">Scanners</a><a href="#youtube">YouTube</a><a href="https://www.powerpangu.com/comics">Comics</a><a href="https://www.powerpangu.com/higherknowledge">Higher Knowledge</a><a href="#about">About</a><a href="#faq">FAQ</a>
+   <a href="#home">Home</a><a href="#courses">Courses</a><a href="#scanners">Prime Portal</a><a href="#youtube">YouTube</a><a href="https://www.powerpangu.com/comics">Comics</a><a href="https://www.powerpangu.com/higherknowledge">Higher Knowledge</a><a href="#about">About</a><a href="#faq">FAQ</a>
    <a class="btn btn-p btn-sm zerodha" target="_blank" rel="noopener sponsored">Open Zerodha Account</a>
   </div>
  </div>
@@ -120,10 +137,10 @@ section{padding:54px 0}
   <div>
    <span class="trust">Zerodha Authorized Person | PowerPangu YouTube</span>
    <h1>Learn Trading. Find Opportunities. Trade Smarter.</h1>
-   <p class="lead">Learn Intraday Trading, Investing, Futures &amp; Options and Weekly Income strategies with PowerPangu, along with free trading scanners and lifetime support.</p>
+   <p class="lead">Learn Intraday Trading, Investing, Futures &amp; Options and Weekly Income strategies with PowerPangu, along with the exclusive Prime Members scanner portal and lifetime support.</p>
    <div class="cta-row">
     <a class="btn btn-p zerodha" target="_blank" rel="noopener sponsored">Open Zerodha Account</a>
-    <a class="btn btn-s" href="#scanners">Explore Free Scanners</a>
+    <a class="btn btn-s" href="#scanners">Prime Members Login</a>
    </div>
    <p class="fine">Trading involves market risk. Educational content only. No profit or return is guaranteed.</p>
   </div>
@@ -144,7 +161,7 @@ section{padding:54px 0}
 
 <section class="alt" style="padding:40px 0">
  <div class="wrap"><div class="band">
-  <div><h2>Open your Zerodha account with PowerPangu</h2><p>Open a Demat &amp; Trading account through the PowerPangu referral link and get access to free resources and WhatsApp support.</p></div>
+  <div><h2>Open your Zerodha account with PowerPangu</h2><p>Open a Demat &amp; Trading account through the PowerPangu referral link and unlock the Prime Members scanner portal, free resources and WhatsApp support.</p></div>
   <a class="btn btn-p zerodha" target="_blank" rel="noopener sponsored">Open Zerodha Account</a>
  </div></div>
 </section>
@@ -155,10 +172,10 @@ section{padding:54px 0}
   <p class="sub">Practical education, free tools and direct support in one place.</p>
   <div class="grid g3">
    <div class="card"><div class="ico">&#127891;</div><h3>Free Training Courses</h3><p>Learn practical concepts covering Intraday, Investing, Futures &amp; Options and Weekly Income.</p></div>
-   <div class="card"><div class="ico">&#128269;</div><h3>50+ Trading Scanners</h3><p>Access a growing collection of scanners organized by Intraday, Hourly and Daily timeframes.</p></div>
+   <div class="card"><div class="ico">&#128269;</div><h3>Prime Scanner Portal</h3><p>Prime Members get login access to 50+ scanners organized by Intraday, Hourly and Daily timeframes.</p></div>
    <div class="card"><div class="ico">&#128172;</div><h3>Lifetime Support</h3><p>Get ongoing support through WhatsApp.</p></div>
    <div class="card"><div class="ico">&#128221;</div><h3>Practical Learning</h3><p>Learn through educational videos, examples, scanners and market-oriented resources.</p></div>
-   <div class="card"><div class="ico">&#128200;</div><h3>Free Market Resources</h3><p>Access useful external scanner and charting tools.</p></div>
+   <div class="card"><div class="ico">&#128200;</div><h3>Free Market Resources</h3><p>Telegram updates, a Gann sheet and a candlestick patterns guide, open to everyone.</p></div>
    <div class="card"><div class="ico">&#9654;</div><h3>YouTube Education</h3><p>Continue learning through the PowerPangu YouTube channel.</p></div>
   </div>
  </div>
@@ -174,20 +191,51 @@ section{padding:54px 0}
 
 <section id="scanners">
  <div class="wrap">
-  <h2>PowerPangu Trading Scanner Library</h2>
-  <p class="sub">Explore free scanners for Intraday, Hourly and Daily timeframes.</p>
-  <div class="statbox"><strong>50+</strong><span>Trading Scanners</span></div>
-  <div class="tools">
-   <div class="tabs" role="tablist" id="tabs">
-    <button class="tab" role="tab" data-cat="Intraday" aria-selected="true">INTRADAY</button>
-    <button class="tab" role="tab" data-cat="Hourly" aria-selected="false">HOURLY</button>
-    <button class="tab" role="tab" data-cat="Daily" aria-selected="false">DAILY</button>
+  <span class="pill">PRIME MEMBERS ONLY</span>
+  <h2>PowerPangu Prime Members Portal</h2>
+  <p class="sub">Log in to access the full PowerPangu scanner library for Intraday, Hourly and Daily timeframes.</p>
+
+  <div id="lockView" class="lockwrap">
+   <div>
+    <div class="statbox"><strong>50+</strong><span>Trading Scanners inside the portal</span></div>
+    <h3 style="font-size:1.15rem">How to get your Prime login</h3>
+    <ul class="reqs">
+     <li><span class="n">1</span><div><strong>Open a Zerodha Demat &amp; Trading account</strong> using the PowerPangu referral link.<br><a class="btn btn-p btn-sm zerodha" style="margin-top:10px" target="_blank" rel="noopener sponsored">Open Zerodha Account</a></div></li>
+     <li><span class="n">2</span><div><strong>WhatsApp your Zerodha ID</strong> to 8072210003 once the account is opened.<br><a class="btn btn-w btn-sm whatsapp-prime" style="margin-top:10px" target="_blank" rel="noopener">Send Zerodha ID on WhatsApp</a></div></li>
+     <li><span class="n">3</span><div><strong>Receive your username &amp; password</strong> from PowerPangu and log in here to view every scanner.</div></li>
+    </ul>
+    <p class="fine">Access is for PowerPangu Prime Members only. Scanners are screening tools for educational use, not trading recommendations.</p>
    </div>
-   <input class="search" id="search" type="search" placeholder="Search scanners..." aria-label="Search scanners">
+   <form class="lgcard" id="loginForm" autocomplete="on" novalidate>
+    <h3>Prime Member Login</h3>
+    <p class="fine">Enter the credentials shared by PowerPangu on WhatsApp.</p>
+    <label for="lu">Username</label>
+    <input id="lu" name="username" type="text" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+    <label for="lp">Password</label>
+    <div class="pw"><input id="lp" name="password" type="password" autocomplete="current-password" required><button type="button" id="showPw" aria-label="Show password">Show</button></div>
+    <button class="btn btn-p" id="loginBtn" type="submit">Login</button>
+    <p class="err" id="loginErr" role="alert" aria-live="assertive"></p>
+   </form>
   </div>
-  <p class="count" id="count" aria-live="polite"></p>
-  <div class="grid g3" id="scanGrid"></div>
-  <p class="fine" style="margin-top:18px">Scanners are screening tools for educational use. They are not trading recommendations.</p>
+
+  <div id="memberView" class="hidden">
+   <div class="memhead">
+    <div class="statbox" style="margin:0"><strong>50+</strong><span>Trading Scanners</span></div>
+    <div><span class="who">Logged in as Prime Member</span> &nbsp; <button class="btn btn-s btn-sm" id="logoutBtn" type="button">Logout</button></div>
+   </div>
+   <div class="tools">
+    <div class="tabs" role="tablist" id="tabs">
+     <button class="tab" role="tab" data-cat="Intraday" aria-selected="true">INTRADAY</button>
+     <button class="tab" role="tab" data-cat="Hourly" aria-selected="false">HOURLY</button>
+     <button class="tab" role="tab" data-cat="Daily" aria-selected="false">DAILY</button>
+    </div>
+    <input class="search" id="search" type="search" placeholder="Search scanners..." aria-label="Search scanners">
+   </div>
+   <p class="count" id="count" aria-live="polite"></p>
+   <div class="grid g3" id="scanGrid"></div>
+   <p class="fine" style="margin-top:18px">Scanners are screening tools for educational use. They are not trading recommendations. Prime access is personal; please do not share your login.</p>
+  </div>
+
   <h2 style="margin-top:56px">Free Resources</h2>
   <p class="sub">Join the community and download free study material.</p>
   <div class="grid g3">
@@ -219,8 +267,8 @@ section{padding:54px 0}
   <p class="sub">Four simple steps to get started.</p>
   <div class="steps">
    <div class="step"><h3>Open your account</h3><p>Use the PowerPangu referral link to start your Zerodha Demat &amp; Trading account.</p></div>
-   <div class="step"><h3>Message on WhatsApp</h3><p>Send a message to request the free training courses.</p></div>
-   <div class="step"><h3>Learn and practise</h3><p>Study the courses and explore the scanner library.</p></div>
+   <div class="step"><h3>WhatsApp your Zerodha ID</h3><p>Send your Zerodha ID on WhatsApp to request your Prime login and the free training courses.</p></div>
+   <div class="step"><h3>Log in to Prime</h3><p>Use your username and password to open the Prime Members scanner portal.</p></div>
    <div class="step"><h3>Stay supported</h3><p>Ask questions anytime through WhatsApp and follow the YouTube channel.</p></div>
   </div>
  </div>
@@ -241,7 +289,8 @@ section{padding:54px 0}
  <div class="wrap" style="max-width:820px">
   <h2>Frequently Asked Questions</h2>
   <p class="sub">Quick answers before you get started.</p>
-  <details><summary>Are the scanners and courses really free?</summary><p>Yes. The scanner links are free to open. To get the free training courses, open your Zerodha account through the PowerPangu link and message on WhatsApp.</p></details>
+  <details><summary>Are the scanners and courses really free?</summary><p>Yes, they are free for Prime Members. Open your Zerodha account through the PowerPangu link, WhatsApp your Zerodha ID to 8072210003, and you will receive a login for the Prime scanner portal and access to the free training courses.</p></details>
+  <details><summary>How do I become a Prime Member?</summary><p>Open a Zerodha Demat &amp; Trading account using the PowerPangu referral link, then WhatsApp your Zerodha ID to 8072210003. PowerPangu will share your Prime username and password.</p></details>
   <details><summary>How do I open a Zerodha account?</summary><p>Click any Open Zerodha Account button. You will be taken to Zerodha's official page to complete the online process.</p></details>
   <details><summary>Do I need trading experience?</summary><p>No. The courses start from the fundamentals and build step by step.</p></details>
   <details><summary>Can I get support after opening my account?</summary><p>Yes. Lifetime support is available on WhatsApp.</p></details>
@@ -275,6 +324,7 @@ const CONFIG={
  zerodha:"https://zerodha.com/open-account?c=ZMPMQU",
  youtube:"https://www.youtube.com/@powerpangu",
  whatsapp:"https://wa.me/918072210003?text="+encodeURIComponent("Hi, I came from the PowerPangu website and I want to know more about the Zerodha account and free trading resources."),
+ whatsappPrime:"https://wa.me/918072210003?text="+encodeURIComponent("Hi PowerPangu, I opened my Zerodha account using your referral link. My Zerodha ID is: \nPlease share my Prime Members login."),
  COURSE_INTRADAY_URL:"#",
  COURSE_INVESTING_URL:"#",
  COURSE_FNO_URL:"#",
@@ -286,79 +336,12 @@ const COURSES=[
  {icon:"📊",name:"Futures & Options",desc:"Learn the fundamentals and practical concepts of futures and options.",url:CONFIG.COURSE_FNO_URL},
  {icon:"📅",name:"Weekly Income",desc:"Learn strategies and concepts related to weekly market opportunities.",url:CONFIG.COURSE_WEEKLY_INCOME_URL}
 ];
-/* Scanner: [name, url, description, bias(buy|sell|"")]. Optional 5th item: image path e.g. "images/scanners/vwap-breakout.jpg" */
-const C="https://chartink.com/screener/";
-const SCANNERS={
-Intraday:[
-["Pre Open Market S","https://youtube.com/live/i8cIaRFGkbM","Live pre-open market session on YouTube.",""],
-["3 Consec.Green Cdl",C+"3-consecutive-5-mins-green-candles-2","Stocks with three consecutive green 5-minute candles.","buy"],
-["Flat Open Explosive",C+"flat-open-explosive-move-site","Stocks opening flat and showing an explosive early move.",""],
-["VWAP Breakout Scan",C+"vwap-breakout-site-2","Identify stocks showing a VWAP breakout setup.","buy"],
-["Highly Volatile Stocks",C+"highly-volatile-intraday-stocks-site-2","Intraday stocks with high volatility.",""],
-["Camarilla R3 Cross",C+"camarilla-r3-level-crossing","Stocks crossing the Camarilla R3 level.","buy"],
-["Camarilla S3 Cross",C+"camarilla-s3-level-crossing-2","Stocks crossing the Camarilla S3 level.","sell"],
-["15 Min Md.Bengulf",C+"bearish-engulfing-15-mins-moderate-site","Moderate bearish engulfing on the 15-minute chart.","sell"],
-["H and S 15 Min Sell",C+"h-s-15-mins-site-5","Head and shoulders pattern on the 15-minute chart.","sell"],
-["Inv H S 15 Min Buy",C+"inv-h-s-15-mins-site-3","Inverse head and shoulders on the 15-minute chart.","buy"],
-["5 Small Cdl + Brkout",C+"small-candles-breakout-site","Breakout after a series of small candles.",""],
-["Sure Shot Intraday",C+"95-sure-shot-intraday-site-2","Intraday setups filtered by strict technical conditions.",""],
-["15 Mins Brkout Scan",C+"15-minute-stock-breakouts","Stocks breaking out on the 15-minute timeframe.","buy"],
-["Modified Open=Low",C+"modified-ol-sell-intraday-site-3","Modified open equals low setup for intraday sell.","sell"],
-["Modified Open=High",C+"modified-oh-buy-intraday-site-7","Modified open equals high setup for intraday buy.","buy"],
-["NR 10 Days & 15 Min",C+"nr-10-days-15-mins-breakout-site","Narrow range 10-day setup with a 15-minute breakout.",""],
-["1 Hr High Bkout - Buy",C+"5-min-breakout-in-1-hr-site-2","5-minute breakout above the first-hour high.","buy"],
-["1 Hr Low Bkout - Sell",C+"5-min-breakout-in-1-hr-site-3","5-minute breakdown below the first-hour low.","sell"],
-["RSI Divergen Scannr",C+"rsi-divergence-site","Stocks showing RSI divergence.",""],
-["Trndline Brkout Down","https://www.topstockresearch.com/rt/Screener/ChartPatterns/Trendlines","Trendline breakdown scanner on TopStockResearch.","sell"],
-["Narrow CPR Scanner",C+"ncpr-for-tomorrow-1042","Narrow CPR stocks to watch for the next session.",""],
-["15 Mins Doji Scanner",C+"15-min-intraday-doji-at-top-for-shorting","15-minute doji at the top, for short setups.","sell"],
-["ADX Buy Intraday",C+"adx-site-buy-3","ADX-based buy-side intraday scan.","buy"],
-["ADX Sell Intraday",C+"adx-site-sell-2","ADX-based sell-side intraday scan.","sell"],
-["ADX Crossed Buy",C+"adx-site-crossed-above-buy-2","ADX crossed above threshold, buy side.","buy"],
-["ADX Crossed Sell",C+"adx-site-crossed-sell","ADX crossed threshold, sell side.","sell"],
-["15 Mins 5 EMA Buy",C+"5-ema-15-min-buy-site","5 EMA buy setup on the 15-minute chart.","buy"],
-["15 Mins 5 EMA Sell",C+"5-ema-15-min","5 EMA sell setup on the 15-minute chart.","sell"]
-],
-Hourly:[
-["5 EMA Modify Buy",C+"5-ema-hourly-buy-site-modify-2","Modified 5 EMA buy setup on the hourly chart.","buy"],
-["5 EMA Hourly Buy",C+"5-ema-hourly-buy-site","5 EMA buy setup on the hourly chart.","buy"],
-["5 EMA Hourly Sell",C+"5-ema-hourly-sell-site","5 EMA sell setup on the hourly chart.","sell"],
-["Hourly H and S Sell",C+"h-s-hourly-site","Head and shoulders pattern on the hourly chart.","sell"],
-["Hourly H and S Buy",C+"inv-h-s-hourly-site","Inverse head and shoulders on the hourly chart.","buy"],
-["Hero Scanner - CE",C+"hero-zero-scanner-site","Hero scanner for call option (CE) opportunities.","buy"],
-["Hero Scanner - PE",C+"hero-zero-scanner-site-pe","Hero scanner for put option (PE) opportunities.","sell"],
-["1 Hr Doji Candle Sc",C+"1-hr-intraday-site","Doji candles on the 1-hour timeframe.",""],
-["2H Hrly Buy Cand",C+"inv-h-s-daily-buy-site","Buy-side candle setup on the 2-hour timeframe.","buy"],
-["2H Hrly Sell Cand",C+"h-s-sell-daiily-site","Sell-side candle setup on the 2-hour timeframe.","sell"],
-["5 Mins NR 10 Brkout",C+"intraday-nr-10-days-site","Narrow range 10-day setup with a 5-minute breakout.",""]
-],
-Daily:[
-["Bearish Engulfing Mod.",C+"bearish-engulfing-moderate-site-2","Moderate bearish engulfing pattern on the daily chart.","sell"],
-["Daily Doji - CE Jackpot",C+"daily-doji-at-bottom-for-monthly-call-buying-powerpangu-2","Daily doji at a bottom, for monthly call option ideas.","buy"],
-["Daily Doji - PE Jackpot",C+"daily-doji-at-top-for-monthly-put-buying-powerpangu","Daily doji at a top, for monthly put option ideas.","sell"],
-["Inv.Hammer CE Jackpot",C+"inverted-hammer-for-jackpot-site-5","Inverted hammer candle for call option ideas.","buy"],
-["Hammer Call Op Jackpot",C+"hammer-candle-site","Hammer candle for call option ideas.","buy"],
-["Hanging Man PE Jackpot",C+"hanging-man-daily-site-6","Hanging man candle for put option ideas.","sell"],
-["Shooting Star PE Jackpot",C+"shooting-star-for-jackpot-site-2","Shooting star candle for put option ideas.","sell"],
-["Jackpot Up + 3X Vol Sc",C+"jackpot-gap-up-by-2-1-with-3x-volume","Gap-up stocks trading on 3x volume.","buy"],
-["200D 2.5X Vol Increase",C+"specifc-candle-size2to3-up-site","Specific candle size with a volume surge above the 200-day level.",""],
-["3 Yr Brkout Pivot based",C+"3-year-consolidation-pattern-site","Pivot-based breakout after a 3-year consolidation.","buy"],
-["3 Year Breakout Scanner",C+"3-year-breakout-scan-site","Stocks breaking out of a 3-year range.","buy"],
-["1 Year Breakout Scanner",C+"yearly-breakout-nifty-500-site","Nifty 500 stocks breaking out of a 1-year range.","buy"],
-["Violent Move CE & Put",C+"put-jackpot-cup-h-site","Stocks with sharp moves for call and put option ideas.",""],
-["N.Range 10 Days Scan",C+"nr-10-days-site-2","Narrowest range in 10 days on the daily chart.",""],
-["200 EMA Brkout_Volu",C+"200-ema-brk-with-vol-site","200 EMA breakout supported by volume.","buy"],
-["4% Fallen Stocks - Scan",C+"4-fallen-stocks-site","Stocks that have fallen about 4%.","sell"],
-["200 Days Brkout > 5%",C+"breakout-scan-5-200-days-high-site","Breakout above the 200-day high by more than 5%.","buy"],
-["Pivot W+M Setup Scan",C+"mass-pivot-weekly-monthly-setup-site","Weekly and monthly pivot setup scan.",""],
-["ChoCH Scanner",C+"bullish-choch-scanner","Bullish change of character (ChoCH) structure scan.","buy"]
-]
-};
 /* ===== END CONFIG ===== */
 
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 $$(".zerodha").forEach(a=>a.href=CONFIG.zerodha);
 $$(".whatsapp").forEach(a=>a.href=CONFIG.whatsapp);
+$$(".whatsapp-prime").forEach(a=>a.href=CONFIG.whatsappPrime);
 ["#ytBtn","#ytSub","#fYt"].forEach(s=>$(s).href=CONFIG.youtube);
 $("#ytSub").href=CONFIG.youtube+"?sub_confirmation=1";
 $("#yr").textContent=new Date().getFullYear();
@@ -370,25 +353,61 @@ const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&qu
 
 $("#courseGrid").innerHTML=COURSES.map(c=>`<div class="card"><div class="ico">${c.icon}</div><h3>${c.name}</h3><p style="margin-bottom:16px">${c.desc}</p><a class="btn btn-s btn-sm" href="${c.url}" target="_blank" rel="noopener">Learn More</a></div>`).join("");
 
-let cat="Intraday";
+/* ===== PRIME PORTAL: scanner list is stored encrypted (AES-GCM). Only the correct username + password can unlock it. ===== */
+const VAULT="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";
+const KDF_ITER=250000;
+let SCANNERS=null,cat="Intraday";
 const fallback={buy:"▲",sell:"▼","":"◆"};
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function unlock(user,pass){
+ const raw=b64(VAULT),salt=raw.slice(0,16),iv=raw.slice(16,28),data=raw.slice(28);
+ const enc=new TextEncoder();
+ const km=await crypto.subtle.importKey("raw",enc.encode(user.trim().toLowerCase()+":"+pass),"PBKDF2",false,["deriveKey"]);
+ const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:KDF_ITER,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["decrypt"]);
+ const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv},key,data);
+ return JSON.parse(new TextDecoder().decode(plain));
+}
 function render(){
+ if(!SCANNERS)return;
  const q=$("#search").value.trim().toLowerCase();
  const list=SCANNERS[cat].filter(s=>(s[0]+" "+s[2]).toLowerCase().includes(q));
  $("#count").textContent=list.length?`Showing ${list.length} ${cat} Scanner${list.length>1?"s":""}`:"";
  if(!list.length){
-  const none=!SCANNERS[cat].length;
-  $("#scanGrid").innerHTML=`<p class="empty">${none?cat+" scanners are coming soon.":"No scanners found. Try another search."}</p>`;
-  if(none)$("#count").textContent="";return;
+  $("#scanGrid").innerHTML=`<p class="empty">No scanners found. Try another search.</p>`;
+  return;
  }
- $("#scanGrid").innerHTML=list.map(([n,u,d,b,img])=>{
-  const th=img?`<img class="th" src="${esc(img)}" alt="" loading="lazy" onerror="this.outerHTML='<span class=\\'th\\'>${fallback[b]}</span>'">`:`<span class="th" aria-hidden="true">${fallback[b]}</span>`;
-  return `<div class="card sc ${b}"><div class="top">${th}<div><h3>${esc(n)}</h3><span class="tag">${cat}</span></div></div><p>${esc(d)}</p><a class="btn btn-s btn-sm" href="${esc(u)}" target="_blank" rel="noopener">Open Scanner <span aria-hidden="true">&#8599;</span></a></div>`;
- }).join("");
+ $("#scanGrid").innerHTML=list.map(([n,u,d,b])=>`<div class="card sc ${b}"><div class="top"><span class="th" aria-hidden="true">${fallback[b]}</span><div><h3>${esc(n)}</h3><span class="tag">${cat}</span></div></div><p>${esc(d)}</p><a class="btn btn-s btn-sm" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Open Scanner <span aria-hidden="true">&#8599;</span></a></div>`).join("");
 }
+function showMember(){
+ $("#lockView").classList.add("hidden");$("#memberView").classList.remove("hidden");render();
+}
+function logout(){
+ SCANNERS=null;$("#scanGrid").innerHTML="";$("#search").value="";
+ try{sessionStorage.removeItem("pp_prime")}catch(e){}
+ $("#memberView").classList.add("hidden");$("#lockView").classList.remove("hidden");
+ $("#lp").value="";$("#loginErr").textContent="";
+}
+async function tryLogin(u,p,remember){
+ if(!window.crypto||!crypto.subtle)throw new Error("nosubtle");
+ SCANNERS=await unlock(u,p);
+ if(remember){try{sessionStorage.setItem("pp_prime",JSON.stringify([u,p]))}catch(e){}}
+ showMember();
+}
+$("#loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const u=$("#lu").value,p=$("#lp").value,err=$("#loginErr"),btn=$("#loginBtn");
+ if(!u.trim()||!p){err.textContent="Please enter your username and password.";return}
+ err.textContent="";btn.disabled=true;btn.textContent="Checking...";
+ try{await tryLogin(u,p,true)}
+ catch(x){err.textContent=x.message==="nosubtle"?"Please open this page over a secure (https) connection to log in.":"Incorrect username or password. Open a Zerodha account with PowerPangu and WhatsApp your Zerodha ID to get access."}
+ btn.disabled=false;btn.textContent="Login";
+});
+$("#showPw").onclick=()=>{const i=$("#lp"),h=i.type==="password";i.type=h?"text":"password";$("#showPw").textContent=h?"Hide":"Show"};
+$("#logoutBtn").onclick=logout;
 $$(".tab").forEach(t=>t.onclick=()=>{cat=t.dataset.cat;$$(".tab").forEach(x=>x.setAttribute("aria-selected",x===t));render()});
 $("#search").oninput=render;
-render();
+(async()=>{try{const v=sessionStorage.getItem("pp_prime");if(v){const [u,p]=JSON.parse(v);await tryLogin(u,p,false)}}catch(e){try{sessionStorage.removeItem("pp_prime")}catch(_){}}})();
+
 </script>
 </body>
 </html>
