@@ -20,9 +20,10 @@ button.sel{border-color:var(--ink);box-shadow:inset 6px 0 var(--sun)}
 button:disabled{opacity:.6;cursor:wait}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .box{background:var(--card);border-left:6px solid var(--sun);padding:2px 16px;margin-top:16px}
-.muted{color:var(--muted)} #msg{color:var(--bad);font-weight:800}
+.muted{color:var(--muted)} a{color:inherit} #msg{color:var(--bad);font-weight:800}
 progress{width:100%;accent-color:var(--sun)}
 .big{font-size:3.5rem;font-weight:800;margin:0}
+#comic{width:100%;height:80vh;border:0;margin-top:12px;border-radius:12px}
 </style>
 </head>
 <body>
@@ -32,6 +33,7 @@ progress{width:100%;accent-color:var(--sun)}
 </main>
 <script>
 var API='https://script.google.com/macros/s/AKfycbyo5yRtnwTZ1FfKVCTPqkC-A2VSigl2igobDWatC_pVrZw7eaaZfTLXB2MkLyfjukkH/exec';
+var COMICS='comics.html'; /* your comic file, in the same folder */
 var app=document.getElementById('app'),msg=document.getElementById('msg');
 var qs=[],ans={},at=0,aid=get('aid'),busy=false;
 
@@ -61,6 +63,18 @@ async function run(fn){
 }
 function on(id,fn){var el=document.getElementById(id);if(el)el.onclick=fn}
 
+/* show only the comic: skip the F&O warning screen and hide the comic site's own menus */
+function fit(fr){
+  var d=fr.contentDocument;if(!d||!d.body)return;
+  var st=d.createElement('style');
+  st.textContent='footer,.back,.quiz,.share,.pager{display:none!important}.wrap{padding:0}';
+  d.head.appendChild(st);
+  var gate=d.querySelector('[data-unlock]');if(gate)gate.click();
+  var box=d.getElementById('app');
+  function size(){if(box)fr.style.height=box.offsetHeight+24+'px'}
+  size();new ResizeObserver(size).observe(box);
+}
+
 function home(){
   app.innerHTML='<h1>Before you enter the market</h1><p>A self-assessment on risk, discipline and common traps. It is for learning, not investment advice.</p>'+
   '<label for="n">Your first name</label><input id="n" maxlength="40" autocomplete="given-name">'+
@@ -79,7 +93,8 @@ function show(){
   var h='<p class="muted">Question '+(at+1)+' of '+qs.length+', '+esc(q.group)+'</p><progress max="'+qs.length+'" value="'+Object.keys(ans).length+'"></progress><h2>'+esc(q.q)+'</h2>';
   q.options.forEach(function(t,i){var l='ABCD'[i];h+='<button data-o="'+l+'"'+(f&&f.latest===l?' class="sel"':'')+'>'+l+'. '+esc(t)+'</button>'});
   if(f){
-    h+='<div class="box"><p><b>'+(f.latest===f.best?'That is the best answer.':'The best answer is '+f.best+'.')+'</b></p><p>'+esc(f.why)+'</p><p>'+esc(f.learn)+'</p><p>Tip: '+esc(f.tip)+'</p><p class="muted">Comic: '+esc(f.comic)+'. Only your first choice is scored.</p></div>';
+    h+='<p class="box"><b>'+(f.latest===f.best?'That is the best answer.':'The best answer is '+f.best+'.')+'</b> Only your first choice is scored.</p>';
+    h+='<iframe id="comic" title="Comic for this question" src="'+COMICS+'#/e/'+esc(f.comic)+'"></iframe>';
     h+='<button class="go" id="next">'+(at<qs.length-1?'Next question':'See my result')+'</button>';
   }
   if(at>0)h+='<button id="back">Previous question</button>';
@@ -88,6 +103,7 @@ function show(){
     var r=await call({action:'answer',q:q.n,option:b.dataset.o,seq:Date.now()});
     ans[q.n]=r.feedback;show();
   })}});
+  var fr=document.getElementById('comic');if(fr)fr.onload=function(){fit(fr)};
   on('back',function(){at--;msg.textContent='';show();scrollTo(0,0)});
   on('next',function(){
     if(at<qs.length-1){at++;show();scrollTo(0,0)}
@@ -95,12 +111,13 @@ function show(){
   });
 }
 
+function link(id){return '<a href="'+COMICS+'#/e/'+esc(id)+'" target="_blank">read the comic</a>'}
 function report(s){
   var h='<h1>'+esc(s.level)+'</h1><p class="big">'+s.pct+'%</p><p>'+s.total+' of '+s.max+' points</p>';
-  if(s.flags.length){h+='<div class="box"><h2>Fix these first</h2>';s.flags.forEach(function(f){h+='<p>'+esc(f.text)+' <span class="muted">(Q'+f.n+', comic '+esc(f.comic)+')</span></p>'});h+='</div>'}
+  if(s.flags.length){h+='<div class="box"><h2>Fix these first</h2>';s.flags.forEach(function(f){h+='<p>'+esc(f.text)+' <span class="muted">(Q'+f.n+', '+link(f.comic)+')</span></p>'});h+='</div>'}
   h+='<h2>By area</h2>';
   s.cats.forEach(function(c){h+='<label>'+esc(c.name)+': '+c.pct+'%</label><progress max="100" value="'+c.pct+'"></progress>'});
-  if(s.review.length){h+='<h2>What to work on</h2>';s.review.forEach(function(r){h+='<p>Q'+r.n+': '+esc(r.tip)+' <span class="muted">(comic '+esc(r.comic)+')</span></p>'})}
+  if(s.review.length){h+='<h2>What to work on</h2>';s.review.forEach(function(r){h+='<p>Q'+r.n+': '+esc(r.tip)+' <span class="muted">('+link(r.comic)+')</span></p>'})}
   h+='<button class="go" id="again">Take it again</button>';
   app.innerHTML=h;scrollTo(0,0);
   on('again',function(){set('aid','');msg.textContent='';home()});
